@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>景和トラベル｜日本合法綠牌包車・私人禮賓</title>
+<meta name="description" content="日本合法綠牌營業車包車，Alphard / HiAce 專屬司機，為台灣與香港旅客提供中文・粵語禮賓行程。">
+<meta name="theme-color" content="#0B0C0F">
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-t="ui.skip">跳到主要內容</a>
+
+<!-- 懸浮磨砂膠囊導航 -->
+<header class="site-header" id="siteHeader">
+  <div class="pill-nav">
+    <a class="brand" href="#top" aria-label="景和トラベル">
+      <svg class="brand-mark" viewBox="0 0 40 40" width="26" height="26" aria-hidden="true" focusable="false"><path d="M4 19 20 6l16 13M9 25h22M20 12v22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-text"><b data-t="brand.name">景和トラベル</b><i data-bind="brand.sub">JINGHE TRAVEL</i></span>
+    </a>
+    <nav class="nav-desktop" id="navDesktop" aria-label="Primary"></nav>
+    <div class="bar-right">
+      <div class="lang" role="group" aria-label="Language" id="langDesktop"></div>
+      <button class="btn btn-white btn-sm nav-cta" type="button" data-open-modal="line"><span data-t="ui.navCta">LINE 詢價</span></button>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
+    </div>
+    <i class="nav-progress" id="navProgress" aria-hidden="true"></i>
+  </div>
+</header>
+
+<!-- 手機抽屜導航 -->
+<div class="drawer-mask" id="drawerMask" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Menu">
+  <div class="drawer-head">
+    <span class="brand-text"><b data-t="brand.name">景和トラベル</b><i data-bind="brand.sub">JINGHE TRAVEL</i></span>
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="Close">×</button>
+  </div>
+  <nav class="drawer-nav" id="navDrawer" aria-label="Mobile"></nav>
+  <div class="lang lang-drawer" role="group" aria-label="Language" id="langDrawer"></div>
+  <button class="btn btn-white btn-block" type="button" data-open-modal="line"><span data-t="ui.navCta">LINE 詢價</span></button>
+  <p class="drawer-vertical" data-t="brand.vertical" aria-hidden="true"></p>
+</aside>
+
+<main id="main">
+  <!-- 1. Hero -->
+  <section class="hero tone-dark" id="top">
+    <div class="hero-media">
+      <video id="heroVideo" muted loop playsinline autoplay hidden></video>
+      <picture><source id="heroSrcM" media="(max-width:860px)"><img id="heroImg" alt="" width="1280" height="720" decoding="async" fetchpriority="high"></picture>
+    </div>
+    <div class="hero-veil" aria-hidden="true"></div>
+    <canvas id="dust" aria-hidden="true"></canvas>
+    <div class="hero-main">
+      <span class="ph-tag ph-hero" id="heroPh" aria-hidden="true"></span>
+      <div class="wrap hero-inner">
+        <p class="eyebrow reveal" data-t="hero.eyebrow"></p>
+        <h1 class="hero-title reveal" data-t="hero.title" style="--d:.08s"></h1>
+        <p class="hero-sub reveal" data-t="hero.subtitle" style="--d:.16s"></p>
+        <div class="hero-cta reveal" style="--d:.24s">
+          <button class="btn btn-white" type="button" data-open-modal="line"><span data-t="hero.ctaPrimary"></span><i class="arrow" aria-hidden="true">→</i></button>
+          <a class="btn btn-glass" href="#fleet"><span data-t="hero.ctaSecondary"></span></a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-trust reveal" style="--d:.34s">
+      <ul class="wrap trust-strip" id="heroNotes"></ul>
+    </div>
+  </section>
+
+  <!-- 2. 信任背書（Bento） -->
+  <section class="sec trust tone-light tone-ivory" id="trust" aria-labelledby="trustTitle">
+    <div class="wrap">
+      <header class="sec-head manifesto-head reveal">
+        <div>
+          <p class="eyebrow" data-t="trust.eyebrow"></p>
+          <h2 id="trustTitle" data-t="trust.title"></h2>
+        </div>
+        <blockquote class="manifesto"><p id="trustManifesto"></p><footer id="trustSign"></footer></blockquote>
+      </header>
+      <ul class="bento bento-trust" id="trustGrid"></ul>
+    </div>
+  </section>
+
+  <!-- 3. 車隊 -->
+  <section class="sec fleet tone-dark" id="fleet" aria-labelledby="fleetTitle">
+    <div class="wrap">
+      <header class="sec-head split reveal">
+        <div>
+          <p class="eyebrow" data-t="fleet.eyebrow"></p>
+          <h2 id="fleetTitle" data-t="fleet.title"></h2>
+        </div>
+        <p class="lead" data-t="fleet.intro"></p>
+      </header>
+      <div class="filters reveal" id="fleetFilters" role="tablist" aria-label="Fleet filter"></div>
+      <div class="fleet-list" id="fleetList"></div>
+      <p class="fine reveal" data-t="fleet.note"></p>
+    </div>
+  </section>
+
+  <!-- 4. 路線與加購 -->
+  <section class="sec routes tone-light tone-sand" id="routes" aria-labelledby="routesTitle">
+    <div class="wrap">
+      <header class="sec-head split reveal">
+        <div>
+          <p class="eyebrow" data-t="routes.eyebrow"></p>
+          <h2 id="routesTitle" data-t="routes.title"></h2>
+        </div>
+        <p class="lead" data-t="routes.intro"></p>
+      </header>
+      <div class="route-grid" id="routeGrid"></div>
+    </div>
+  </section>
+
+  <!-- 5. 流程與安全 -->
+  <section class="sec process tone-dark tone-ink2" id="process" aria-labelledby="processTitle">
+    <div class="wrap">
+      <div class="concierge ed-grid">
+        <header class="sec-head split reveal">
+          <div>
+            <p class="eyebrow" data-t="routes.concierge.eyebrow"></p>
+            <h3 class="h2" data-t="routes.concierge.title"></h3>
+          </div>
+          <p class="lead" data-t="routes.concierge.intro"></p>
+        </header>
+        <ul class="bento bento-concierge" id="conciergeGrid"></ul>
+      </div>
+      <div class="process-ed">
+        <header class="sec-head reveal">
+          <p class="eyebrow" data-t="process.eyebrow"></p>
+          <h2 id="processTitle" data-t="process.title"></h2>
+        </header>
+        <ol class="steps" id="steps"></ol>
+      </div>
+      <ul class="bento bento-safety" id="safetyList"></ul>
+    </div>
+  </section>
+
+  <!-- 6. 畫廊與評價 -->
+  <section class="sec stories tone-light tone-ivory" id="stories" aria-labelledby="storiesTitle">
+    <div class="wrap">
+      <header class="sec-head split reveal">
+        <div>
+          <p class="eyebrow" data-t="stories.eyebrow"></p>
+          <h2 id="storiesTitle" data-t="stories.title"></h2>
+        </div>
+        <p class="lead" data-t="stories.intro"></p>
+      </header>
+      <div class="gallery" id="gallery"></div>
+      <div class="reviews-head reveal">
+        <h3 data-t="stories.reviewsTitle"></h3>
+        <p class="badge-sample" data-t="stories.reviewsBadge"></p>
+      </div>
+      <div class="reviews" id="reviews"></div>
+    </div>
+  </section>
+
+  <!-- 7. FAQ -->
+  <section class="sec faq tone-light tone-sand" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap faq-grid">
+      <header class="sec-head reveal">
+        <p class="eyebrow" data-t="faq.eyebrow"></p>
+        <h2 id="faqTitle" data-t="faq.title"></h2>
+        <p class="lead" data-t="faq.intro"></p>
+      </header>
+      <div class="accordion reveal" id="accordion" style="--d:.1s"></div>
+    </div>
+  </section>
+
+  <!-- 7.5 行程快速詢價單生成器（純前端，只組合文字） -->
+  <section class="sec builder tone-dark tone-ink2" id="builder" aria-labelledby="builderTitle">
+    <div class="wrap">
+      <header class="sec-head split reveal">
+        <div>
+          <p class="eyebrow" data-t="builder.eyebrow"></p>
+          <h2 id="builderTitle" data-t="builder.title"></h2>
+        </div>
+        <p class="lead" data-t="builder.intro"></p>
+      </header>
+      <div class="b-grid">
+        <form class="b-form bento-card fx b-card reveal" id="bForm" autocomplete="off" onsubmit="return false"></form>
+        <aside class="b-side">
+          <div class="b-pre bento-card fx b-card reveal" style="--d:.1s">
+            <div class="b-pre-head">
+              <div>
+                <p class="eyebrow" data-t="builder.ui.previewEyebrow"></p>
+                <h3 class="b-pre-title" id="bPreTitle" data-t="builder.ui.previewTitle"></h3>
+              </div>
+              <span class="b-live" aria-hidden="true"><i></i></span>
+            </div>
+            <div class="b-lang" id="bLang" role="radiogroup" aria-labelledby="bLangK"></div>
+            <pre class="b-text" id="bPreview" tabindex="0" role="region" aria-labelledby="bPreTitle"></pre>
+            <div class="b-actions">
+              <div class="b-row">
+                <button class="btn btn-white" id="bCopy" type="button"><span data-t="builder.ui.copy"></span></button>
+                <button class="btn btn-glass btn-sm b-reset" id="bReset" type="button"><span data-t="builder.ui.reset"></span></button>
+              </div>
+              <p class="b-status" id="bStatus" role="status" aria-live="polite"></p>
+              <button class="btn btn-glass btn-block" id="bOpen" type="button"><span data-t="builder.ui.open"></span></button>
+              <p class="fine b-disc" data-t="builder.ui.disclaimer"></p>
+            </div>
+            <span class="b-seal" id="bSeal" aria-hidden="true"><i></i><b></b></span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. 轉化區 -->
+  <section class="cta tone-dark tone-gold" id="contact" aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta-card reveal">
+        <p class="vertical cta-vertical" aria-hidden="true" data-t="brand.vertical"></p>
+        <p class="eyebrow" data-t="cta.eyebrow"></p>
+        <h2 id="ctaTitle" data-t="cta.title"></h2>
+        <p class="lead" data-t="cta.desc"></p>
+        <div class="cta-actions">
+          <button class="btn btn-white" type="button" data-open-modal="line"><span>LINE</span><i class="arrow" aria-hidden="true">→</i></button>
+          <button class="btn btn-glass" type="button" data-open-modal="messenger"><span>Messenger</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="#top"><svg class="brand-mark" viewBox="0 0 40 40" width="26" height="26" aria-hidden="true" focusable="false"><path d="M4 19 20 6l16 13M9 25h22M20 12v22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-text"><b data-t="brand.name"></b><i data-bind="brand.sub"></i></span></a>
+      <p class="fine" data-t="ui.footNote"></p>
+    </div>
+    <div>
+      <h4 data-t="ui.footContact"></h4>
+      <ul class="foot-list" id="footContact"></ul>
+    </div>
+    <div>
+      <h4 data-t="ui.footLegal"></h4>
+      <dl class="legal" id="footLegal"></dl>
+    </div>
+  </div>
+  <div class="wrap foot-bottom"><span id="copyright"></span></div>
+</footer>
+
+<!-- 電腦版懸浮咨詢 -->
+<button class="float-btn" id="floatBtn" type="button" data-open-modal="line" aria-label="Inquiry">
+  <span class="live" aria-hidden="true"></span><span data-t="ui.floatLabel">諮詢</span>
+</button>
+
+<!-- 手機底部懸浮欄 -->
+<div class="mbar" id="mbar" role="group" aria-label="Quick contact">
+  <button type="button" class="mbar-btn" data-open-modal="line"><span data-t="ui.barLine">LINE 詢價</span></button>
+  <button type="button" class="mbar-btn" data-open-modal="messenger"><span data-t="ui.barMessenger">Messenger</span></button>
+</div>
+
+<!-- 咨詢彈窗 -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+  <div class="modal-mask" data-close-modal></div>
+  <div class="modal-card" tabindex="-1">
+    <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+    <p class="eyebrow">CONCIERGE</p>
+    <h3 id="modalTitle" data-t="ui.modalTitle"></h3>
+    <p class="fine" data-t="ui.modalIntro"></p>
+    <p class="ctx"><span data-t="ui.modalSubject"></span>：<b id="modalCtx"></b></p>
+    <div class="tabs" role="tablist" id="modalTabs">
+      <button type="button" role="tab" data-tab="line" id="tabLine">LINE</button>
+      <button type="button" role="tab" data-tab="messenger" id="tabMsg">Messenger</button>
+    </div>
+    <div class="modal-body">
+      <div class="qr-box">
+        <img id="modalQr" alt="QR" width="400" height="400">
+        <div class="qr-meta">
+          <p class="fine" data-t="ui.qrNote"></p>
+          <p class="fine placeholder-link"><span data-t="ui.linkLabel"></span>：<span id="modalLinkText"></span></p>
+        </div>
+        <a class="btn btn-white btn-block" id="modalOpen" href="#" rel="noopener"><span id="modalOpenLabel"></span></a>
+      </div>
+      <div class="tpl-box">
+        <label for="tplText" class="fine" data-t="ui.templateLabel"></label>
+        <textarea id="tplText" rows="8"></textarea>
+        <button type="button" class="btn btn-glass btn-block" id="tplCopy"><span data-t="ui.copy"></span></button>
+      </div>
+      <div class="tpl-box inq-box" id="modalInqBox" hidden>
+        <p class="fine" id="modalInqLabel" data-t="builder.ui.modalLabel"></p>
+        <pre class="b-text" id="modalInquiry" tabindex="0" role="region" aria-labelledby="modalInqLabel"></pre>
+        <button type="button" class="btn btn-glass btn-block" id="modalInqCopy"><span data-t="builder.ui.copy"></span></button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript><p style="position:fixed;inset:auto 0 0 0;background:#16181F;color:#F5F5F7;padding:12px;text-align:center">此網站需要啟用 JavaScript。</p></noscript>
+<script src="data/site-content.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
