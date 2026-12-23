@@ -15,15 +15,16 @@
 <!-- 懸浮磨砂膠囊導航 -->
 <header class="site-header" id="siteHeader">
   <div class="pill-nav">
-    <a class="brand" href="#top" aria-label="景和トラベル">
+    <a class="brand" href="#top" aria-label="景和トラベル" data-ta="ui.brandHome">
       <svg class="brand-mark" viewBox="0 0 40 40" width="26" height="26" aria-hidden="true" focusable="false"><path d="M4 19 20 6l16 13M9 25h22M20 12v22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span class="brand-text"><b data-t="brand.name">景和トラベル</b><i data-bind="brand.sub">JINGHE TRAVEL</i></span>
     </a>
-    <nav class="nav-desktop" id="navDesktop" aria-label="Primary"></nav>
+    <nav class="nav-desktop" id="navDesktop" aria-label="Primary" data-ta="ui.navPrimary"></nav>
     <div class="bar-right">
-      <div class="lang" role="group" aria-label="Language" id="langDesktop"></div>
-      <button class="btn btn-white btn-sm nav-cta" type="button" data-open-modal="line"><span data-t="ui.navCta">LINE 詢價</span></button>
-      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
+      <div class="lang lang-bar" role="group" aria-label="Language" data-ta="ui.language" id="langDesktop"></div>
+      <button class="btn btn-glass btn-sm nav-cta" type="button" data-open-modal="line"><span data-t="ui.navCta">LINE 詢價</span></button>
+      <button class="btn btn-gold btn-sm nav-quote" type="button" data-open-quote="nav" aria-haspopup="dialog" data-ta="quote.cta"><span class="q-long" data-t="quote.cta">線上詢價</span><span class="q-short" data-t="quote.ctaShort" aria-hidden="true">線上詢價</span></button>
+      <button class="burger" id="burger" type="button" aria-label="Menu" data-ta="ui.menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
     </div>
     <i class="nav-progress" id="navProgress" aria-hidden="true"></i>
   </div>
@@ -31,14 +32,17 @@
 
 <!-- 手機抽屜導航 -->
 <div class="drawer-mask" id="drawerMask" hidden></div>
-<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Menu">
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Menu" data-ta="ui.menu">
   <div class="drawer-head">
     <span class="brand-text"><b data-t="brand.name">景和トラベル</b><i data-bind="brand.sub">JINGHE TRAVEL</i></span>
-    <button class="drawer-close" id="drawerClose" type="button" aria-label="Close">×</button>
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="Close" data-ta="ui.close">×</button>
   </div>
-  <nav class="drawer-nav" id="navDrawer" aria-label="Mobile"></nav>
-  <div class="lang lang-drawer" role="group" aria-label="Language" id="langDrawer"></div>
-  <button class="btn btn-white btn-block" type="button" data-open-modal="line"><span data-t="ui.navCta">LINE 詢價</span></button>
+  <nav class="drawer-nav" id="navDrawer" aria-label="Mobile" data-ta="ui.navMobile"></nav>
+  <div class="lang lang-drawer" role="group" aria-label="Language" data-ta="ui.language" id="langDrawer"></div>
+  <div class="drawer-cta">
+    <button class="btn btn-gold btn-block" type="button" data-open-quote="drawer" aria-haspopup="dialog"><span data-t="quote.cta">線上詢價</span><i class="arrow" aria-hidden="true">→</i></button>
+    <button class="btn btn-white btn-block" type="button" data-open-modal="line"><span data-t="ui.navCta">LINE 詢價</span></button>
+  </div>
   <p class="drawer-vertical" data-t="brand.vertical" aria-hidden="true"></p>
 </aside>
 
@@ -47,7 +51,7 @@
   <section class="hero tone-dark" id="top">
     <div class="hero-media">
       <video id="heroVideo" muted loop playsinline autoplay hidden></video>
-      <picture><source id="heroSrcM" media="(max-width:860px)"><img id="heroImg" alt="" width="1280" height="720" decoding="async" fetchpriority="high"></picture>
+      <picture><source id="heroSrcM" media="(max-width:860px)"><img id="heroImg" alt="" width="1920" height="1080" decoding="async" fetchpriority="high"></picture>
     </div>
     <div class="hero-veil" aria-hidden="true"></div>
     <canvas id="dust" aria-hidden="true"></canvas>
@@ -58,7 +62,8 @@
         <h1 class="hero-title reveal" data-t="hero.title" style="--d:.08s"></h1>
         <p class="hero-sub reveal" data-t="hero.subtitle" style="--d:.16s"></p>
         <div class="hero-cta reveal" style="--d:.24s">
-          <button class="btn btn-white" type="button" data-open-modal="line"><span data-t="hero.ctaPrimary"></span><i class="arrow" aria-hidden="true">→</i></button>
+          <button class="btn btn-gold hero-quote" type="button" data-open-quote="hero" aria-haspopup="dialog"><span data-t="hero.ctaQuote"></span><i class="arrow" aria-hidden="true">→</i></button>
+          <button class="btn btn-white" type="button" data-open-modal="line"><span data-t="hero.ctaPrimary"></span></button>
           <a class="btn btn-glass" href="#fleet"><span data-t="hero.ctaSecondary"></span></a>
         </div>
       </div>
@@ -92,7 +97,7 @@
         </div>
         <p class="lead" data-t="fleet.intro"></p>
       </header>
-      <div class="filters reveal" id="fleetFilters" role="tablist" aria-label="Fleet filter"></div>
+      <div class="filters reveal" id="fleetFilters" role="tablist" aria-label="Fleet filter" data-ta="ui.fleetFilter"></div>
       <div class="fleet-list" id="fleetList"></div>
       <p class="fine reveal" data-t="fleet.note"></p>
     </div>
@@ -215,7 +220,8 @@
         <h2 id="ctaTitle" data-t="cta.title"></h2>
         <p class="lead" data-t="cta.desc"></p>
         <div class="cta-actions">
-          <button class="btn btn-white" type="button" data-open-modal="line"><span>LINE</span><i class="arrow" aria-hidden="true">→</i></button>
+          <button class="btn btn-gold" type="button" data-open-quote="cta" aria-haspopup="dialog"><span data-t="quote.cta"></span><i class="arrow" aria-hidden="true">→</i></button>
+          <button class="btn btn-white" type="button" data-open-modal="line"><span>LINE</span></button>
           <button class="btn btn-glass" type="button" data-open-modal="messenger"><span>Messenger</span></button>
         </div>
       </div>
@@ -228,6 +234,7 @@
     <div class="foot-brand">
       <a class="brand" href="#top"><svg class="brand-mark" viewBox="0 0 40 40" width="26" height="26" aria-hidden="true" focusable="false"><path d="M4 19 20 6l16 13M9 25h22M20 12v22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-text"><b data-t="brand.name"></b><i data-bind="brand.sub"></i></span></a>
       <p class="fine" data-t="ui.footNote"></p>
+      <button class="btn btn-gold btn-sm foot-quote" type="button" data-open-quote="footer" aria-haspopup="dialog"><span data-t="quote.cta"></span><i class="arrow" aria-hidden="true">→</i></button>
     </div>
     <div>
       <h4 data-t="ui.footContact"></h4>
@@ -242,12 +249,12 @@
 </footer>
 
 <!-- 電腦版懸浮咨詢 -->
-<button class="float-btn" id="floatBtn" type="button" data-open-modal="line" aria-label="Inquiry">
+<button class="float-btn" id="floatBtn" type="button" data-open-modal="line" aria-label="Inquiry" data-ta="ui.inquiryBtn">
   <span class="live" aria-hidden="true"></span><span data-t="ui.floatLabel">諮詢</span>
 </button>
 
 <!-- 手機底部懸浮欄 -->
-<div class="mbar" id="mbar" role="group" aria-label="Quick contact">
+<div class="mbar" id="mbar" role="group" aria-label="Quick contact" data-ta="ui.quickContact">
   <button type="button" class="mbar-btn" data-open-modal="line"><span data-t="ui.barLine">LINE 詢價</span></button>
   <button type="button" class="mbar-btn" data-open-modal="messenger"><span data-t="ui.barMessenger">Messenger</span></button>
 </div>
@@ -256,12 +263,12 @@
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
   <div class="modal-mask" data-close-modal></div>
   <div class="modal-card" tabindex="-1">
-    <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+    <button class="modal-close" type="button" data-close-modal aria-label="Close" data-ta="ui.close">×</button>
     <p class="eyebrow">CONCIERGE</p>
     <h3 id="modalTitle" data-t="ui.modalTitle"></h3>
     <p class="fine" data-t="ui.modalIntro"></p>
     <p class="ctx"><span data-t="ui.modalSubject"></span>：<b id="modalCtx"></b></p>
-    <div class="tabs" role="tablist" id="modalTabs">
+    <div class="tabs" role="tablist" id="modalTabs" aria-label="Contact channel" data-ta="ui.modalTabs">
       <button type="button" role="tab" data-tab="line" id="tabLine">LINE</button>
       <button type="button" role="tab" data-tab="messenger" id="tabMsg">Messenger</button>
     </div>
@@ -289,7 +296,73 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<noscript><p style="position:fixed;inset:auto 0 0 0;background:#16181F;color:#F5F5F7;padding:12px;text-align:center">此網站需要啟用 JavaScript。</p></noscript>
+<!-- v1 線上詢價彈窗（純前端：只在瀏覽器內整理文字，不送出、不儲存任何資料；欄位文字由 data/site-content.js 的 quote 區塊提供，四語同步） -->
+<div class="qmodal" id="quoteModal" role="dialog" aria-modal="true" aria-labelledby="qTitle" aria-hidden="true">
+  <div class="qmodal-mask" data-close-quote></div>
+  <div class="qmodal-card" tabindex="-1">
+    <button class="modal-close q-close" type="button" data-close-quote aria-label="Close" data-ta="quote.close">×</button>
+    <section class="q-view" id="qFormView">
+      <header class="q-head">
+        <p class="eyebrow" data-t="quote.eyebrow"></p>
+        <h3 id="qTitle" data-t="quote.title"></h3>
+        <p class="q-intro" data-t="quote.intro"></p>
+      </header>
+      <p class="q-alert" id="qAlert" role="alert" hidden></p>
+      <form class="q-form" id="qForm" novalidate autocomplete="off">
+        <fieldset class="q-sec">
+          <legend><span class="q-no" aria-hidden="true">01</span><span data-t="quote.secTrip"></span></legend>
+          <div class="q-grid">
+            <div class="q-field" data-f="date"><label for="qDate"><span data-t="quote.date"></span><em class="q-req" data-t="quote.req"></em></label><input class="q-in" type="date" id="qDate" required aria-describedby="qDateErr"><p class="q-err" id="qDateErr"></p></div>
+            <div class="q-field" data-f="days"><label for="qDays"><span data-t="quote.days"></span><em class="q-opt" data-t="quote.opt"></em></label><select class="q-in" id="qDays"></select></div>
+            <div class="q-field" data-f="start"><label for="qStart"><span data-t="quote.start"></span><em class="q-opt" data-t="quote.opt"></em></label><input class="q-in" type="time" id="qStart" step="300" aria-describedby="qTimeHint"></div>
+            <div class="q-field" data-f="end"><label for="qEnd"><span data-t="quote.end"></span><em class="q-opt" data-t="quote.opt"></em></label><input class="q-in" type="time" id="qEnd" step="300" aria-describedby="qTimeHint"></div>
+            <p class="q-hint q-span" id="qTimeHint" data-t="quote.timeHint"></p>
+            <div class="q-field" data-f="pax"><label for="qPax"><span data-t="quote.pax"></span><em class="q-req" data-t="quote.req"></em></label><div class="q-unit"><input class="q-in" type="number" id="qPax" min="1" max="60" step="1" inputmode="numeric" required aria-describedby="qPaxErr"><span class="q-unit-k" data-t="quote.paxUnit"></span></div><p class="q-err" id="qPaxErr"></p></div>
+            <div class="q-field" data-f="vehicle"><label for="qVehicle"><span data-t="quote.vehicle"></span><em class="q-opt" data-t="quote.opt"></em></label><select class="q-in" id="qVehicle"></select></div>
+          </div>
+        </fieldset>
+        <fieldset class="q-sec">
+          <legend><span class="q-no" aria-hidden="true">02</span><span data-t="quote.secRoute"></span></legend>
+          <div class="q-route">
+            <div class="q-field" data-f="origin"><label for="qOrigin"><span data-t="quote.origin"></span><em class="q-req" data-t="quote.req"></em></label><input class="q-in" type="text" id="qOrigin" maxlength="80" required data-tp="quote.originPh" aria-describedby="qOriginErr"><p class="q-err" id="qOriginErr"></p></div>
+            <div class="q-field" data-f="via"><label for="qVia"><span data-t="quote.via"></span><em class="q-opt" data-t="quote.opt"></em></label><input class="q-in" type="text" id="qVia" maxlength="240" data-tp="quote.viaPh"></div>
+            <div class="q-field" data-f="dest"><label for="qDest"><span data-t="quote.dest"></span><em class="q-req" data-t="quote.req"></em></label><input class="q-in" type="text" id="qDest" maxlength="80" required data-tp="quote.destPh" aria-describedby="qDestErr"><p class="q-err" id="qDestErr"></p></div>
+          </div>
+        </fieldset>
+        <fieldset class="q-sec">
+          <legend><span class="q-no" aria-hidden="true">03</span><span data-t="quote.secContact"></span></legend>
+          <div class="q-grid q-grid-contact">
+            <div class="q-field" data-f="ctype"><label for="qCtype"><span data-t="quote.contactType"></span><em class="q-req" data-t="quote.req"></em></label><select class="q-in" id="qCtype" required aria-describedby="qCtypeErr"></select><p class="q-err" id="qCtypeErr"></p></div>
+            <div class="q-field" data-f="cid"><label for="qCid"><span data-t="quote.contactId"></span><em class="q-req" data-t="quote.req"></em></label><input class="q-in" type="text" id="qCid" maxlength="80" required aria-describedby="qCidErr"><p class="q-err" id="qCidErr"></p></div>
+            <div class="q-field q-span" data-f="note"><label for="qNote"><span data-t="quote.note"></span><em class="q-opt" data-t="quote.opt"></em></label><textarea class="q-in" id="qNote" rows="3" maxlength="500" data-tp="quote.notePh"></textarea></div>
+          </div>
+        </fieldset>
+        <p class="q-privacy"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8 7.5 9.5 4.3-1.5 7.5-4.9 7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span data-t="quote.privacy"></span></p>
+        <div class="q-actions"><button class="btn btn-gold q-submit" type="submit" id="qSubmit"><span data-t="quote.submit"></span><i class="arrow" aria-hidden="true">→</i></button></div>
+      </form>
+    </section>
+    <section class="q-view" id="qSumView" hidden>
+      <header class="q-head">
+        <p class="eyebrow" data-t="quote.sumEyebrow"></p>
+        <h3 id="qSumTitle" tabindex="-1" data-t="quote.sumTitle"></h3>
+        <p class="q-intro" data-t="quote.sumIntro"></p>
+      </header>
+      <dl class="q-sum" id="qSumList"></dl>
+      <p class="q-label" id="qTextLabel" data-t="quote.textLabel"></p>
+      <pre class="q-text" id="qText" tabindex="0" role="region" aria-labelledby="qTextLabel"></pre>
+      <p class="q-std" data-t="quote.stdNote"></p>
+      <div class="q-actions q-actions-sum">
+        <button class="btn btn-gold" type="button" id="qCopy"><span data-t="quote.copy"></span></button>
+        <a class="btn btn-glass" id="qMail" href="#"><span data-t="quote.mail"></span></a>
+        <button class="linkbtn q-edit" type="button" id="qEdit"><span data-t="quote.edit"></span></button>
+      </div>
+      <p class="q-status" id="qStatus" role="status" aria-live="polite"></p>
+      <p class="q-mailnote" id="qMailNote" data-t="quote.mailNoAddr" hidden></p>
+    </section>
+  </div>
+</div>
+
+<noscript><p style="position:fixed;inset:auto 0 0 0;background:#16181F;color:#F5F5F7;padding:12px;text-align:center">此網站需要啟用 JavaScript。／本网站需要启用 JavaScript。／JavaScript を有効にしてください。／Please enable JavaScript.</p></noscript>
 <script src="data/site-content.js"></script>
 <script src="assets/js/app.js"></script>
 </body>

@@ -46,6 +46,10 @@
   function applyStatic(root) {
     $$("[data-t]", root).forEach(function (el) { el.innerHTML = rich(get(el.getAttribute("data-t"))); });
     $$("[data-bind]", root).forEach(function (el) { el.textContent = get(el.getAttribute("data-bind")); });
+    /* v1 四語：無障礙標籤 aria-label／輸入框提示 placeholder／滑鼠提示 title 也跟著語言換 */
+    $$("[data-ta]", root).forEach(function (el) { el.setAttribute("aria-label", plain(get(el.getAttribute("data-ta")))); });
+    $$("[data-tp]", root).forEach(function (el) { el.setAttribute("placeholder", plain(get(el.getAttribute("data-tp")))); });
+    $$("[data-tt]", root).forEach(function (el) { el.setAttribute("title", plain(get(el.getAttribute("data-tt")))); });
   }
 
   /* ---------- 區塊渲染 ---------- */
@@ -55,12 +59,15 @@
     $("#navDesktop").innerHTML = h;
     $("#navDrawer").innerHTML = h;
   }
+  /* v1 四語切換器：電腦版＝精簡字（繁／简／日／EN，滑鼠提示與讀屏朗讀完整名稱）；手機抽屜＝完整名稱 2×2 */
   function renderLang() {
-    var h = "";
+    var h = "", d = "";
     C.languages.forEach(function (l) {
-      h += '<button type="button" data-lang="' + l.code + '" aria-pressed="' + (l.code === state.lang) + '" title="' + esc(l.name) + '">' + esc(l.short) + "</button>";
+      var on = l.code === state.lang, a = ' type="button" data-lang="' + l.code + '" aria-pressed="' + on + '" lang="' + esc(l.htmlLang) + '" aria-label="' + esc(l.name) + '"';
+      h += "<button" + a + ' title="' + esc(l.name) + '">' + esc(l.short) + "</button>";
+      d += "<button" + a + "><b>" + esc(l.short) + "</b><span>" + esc(l.name) + "</span></button>";
     });
-    $("#langDesktop").innerHTML = h; $("#langDrawer").innerHTML = h;
+    $("#langDesktop").innerHTML = h; $("#langDrawer").innerHTML = d;
   }
   function phTag(ratio, cls) { return '<span class="ph-tag' + (cls ? " " + cls : "") + '" aria-hidden="true" data-ratio="' + esc(String(ratio || "")) + '">' + esc(tx(C.ui.phTag)) + "</span>"; }
   /* 圖片取景：{ src, pos, zoom } 或字串 */
@@ -71,7 +78,7 @@
   }
   function two(n) { return (n < 9 ? "0" : "") + (n + 1); }
   function renderHero() {
-    var im = $("#heroImg"); im.src = C.hero.image; im.alt = "";
+    var im = $("#heroImg"); im.src = C.hero.image; im.alt = plain(C.hero.alt || "");
     var sm = $("#heroSrcM"); if (C.hero.imageMobile) sm.setAttribute("srcset", C.hero.imageMobile); else sm.removeAttribute("srcset");
     $("#heroPh").textContent = tx(C.ui.phTag);
     var vd = $("#heroVideo");
@@ -144,7 +151,7 @@
     var h = "";
     C.routes.items.forEach(function (r, i) {
       var hl = ""; r.highlights.forEach(function (x) { hl += "<li>" + rich(x) + "</li>"; });
-      h += "<article " + rvc("rcard bento-card fx r" + i + (r.tone ? " veil-" + r.tone : ""), 0.05 + (i % 3) * 0.06) + ' data-id="' + r.id + '"><div class="rimg px">' + photo(view(r.image, r.pos, r.zoom), "", plain(r.title)) +
+      h += "<article " + rvc("rcard bento-card fx r" + i + (r.tone ? " veil-" + r.tone : ""), 0.05 + (i % 3) * 0.06) + ' data-id="' + r.id + '"><div class="rimg px">' + photo(view(r.image, r.pos, r.zoom), "", plain(r.alt || r.title)) +
         '<i class="scrim" aria-hidden="true"></i><div class="rcap"><span class="rno" aria-hidden="true">' + two(i) + "</span><h3>" + rich(r.title) + "</h3></div>" + phTag("4:3") + "</div>" +
         '<div class="rbody"><p class="dur"><span>' + esc(tx(C.ui.duration)) + "</span> " + rich(r.duration) + "</p><p>" + rich(r.desc) + "</p>" +
         "<ul class=\"hl\">" + hl + '</ul><p class="price">' + rich(r.price) + '</p><div class="ractions"><button type="button" class="linkbtn" data-route="' + r.id + '">' + esc(tx(C.ui.askRoute)) + ' →</button><button type="button" class="linkbtn fill" data-fill-route="' + r.id + '">' + esc(tx(C.builder.ui.fill)) + " ↓</button></div></div></article>";
@@ -167,7 +174,7 @@
   function renderStories() {
     var g = "";
     C.stories.gallery.forEach(function (it, i) {
-      g += "<figure " + rvc("gitem px g" + i, (i % 3) * 0.08) + ' tabindex="0">' + photo(view(it.image, it.pos, it.zoom), "", plain(it.caption)) + '<i class="scrim" aria-hidden="true"></i><figcaption><span class="gno" aria-hidden="true">' + two(i) + "</span>" + rich(it.caption) + "</figcaption>" + phTag("") + "</figure>";
+      g += "<figure " + rvc("gitem px g" + i, (i % 3) * 0.08) + ' tabindex="0">' + photo(view(it.image, it.pos, it.zoom), "", plain(it.alt || it.caption)) + '<i class="scrim" aria-hidden="true"></i><figcaption><span class="gno" aria-hidden="true">' + two(i) + "</span>" + rich(it.caption) + "</figcaption>" + phTag("") + "</figure>";
     });
     $("#gallery").innerHTML = g;
     var r = "";
@@ -204,6 +211,9 @@
     k.legal.forEach(function (x) { l += "<div><dt>" + rich(x.k) + "</dt><dd>" + rich(x.v) + "</dd></div>"; });
     $("#footLegal").innerHTML = l;
     $("#copyright").innerHTML = "© " + new Date().getFullYear() + " " + esc(tx(C.brand.name)) + " · " + esc(tx(C.ui.rights));
+    /* v1：彈窗 QR 圖在未開啟時也帶好圖檔與四語替代文字（避免空 src 與未翻譯的 alt） */
+    var qr = $("#modalQr"), qch = C.contact[state.modal.channel] || C.contact.line;
+    if (qr) { if (qr.getAttribute("src") !== qch.qr) qr.setAttribute("src", qch.qr); qr.alt = plain(C.ui.qrAlt).replace("{ch}", qch.label); }
   }
 
   function renderAll() {
@@ -211,7 +221,7 @@
     document.title = plain(C.meta.title);
     var md = $('meta[name="description"]'); if (md) md.setAttribute("content", plain(C.meta.description));
     applyStatic(doc);
-    renderNav(); renderLang(); renderHero(); renderTrust(); renderFilters(); renderFleet(); renderRoutes(); renderProcess(); renderStories(); renderFaq(); renderBuilder(); renderFooter();
+    renderNav(); renderLang(); renderHero(); renderTrust(); renderFilters(); renderFleet(); renderRoutes(); renderProcess(); renderStories(); renderFaq(); renderBuilder(); renderFooter(); renderQuote();
     if (state.modal.open) refreshModal(false);
     observeReveals(); observeNav();
     if (window.__pxReq) window.__pxReq();
@@ -219,11 +229,24 @@
   }
 
   /* ---------- 語言切換 ---------- */
+  /* v1：網址參數／存檔 → 內部語言碼。zh-TW / zh-Hant / zh-HK / 舊的 zh ＝繁體(zh)；zh-CN / zh-Hans / zh-SG / cn ＝簡體(cn)；ja；en。認不得＝null */
+  function langFrom(v) {
+    v = String(v == null ? "" : v).trim().toLowerCase().replace(/_/g, "-");
+    if (!v) return null;
+    if (v === "zh" || v === "zh-tw" || v === "zh-hant" || v === "zh-hk" || v === "zh-mo" || v === "tw") return "zh";
+    if (v === "cn" || v === "zh-cn" || v === "zh-hans" || v === "zh-sg") return "cn";
+    if (v === "ja" || v === "ja-jp" || v === "jp") return "ja";
+    if (v === "en" || v.indexOf("en-") === 0) return "en";
+    return null;
+  }
+  function langMeta(code) { return C.languages.filter(function (l) { return l.code === code; })[0] || C.languages[0]; }
   function setLang(code) {
     if (!C.languages.some(function (l) { return l.code === code; })) return;
     state.lang = code;
     bs.out = "";   // v5：換頁面語言時，詢價摘要語言回到「跟隨頁面」
     try { localStorage.setItem("jh_lang", code); } catch (e) {}
+    /* v1：網址上原本有 ?lang= 時同步改成新語言，避免重新整理又跳回舊語言（file:// 不支援時略過） */
+    try { if (/[?&]lang=/.test(location.search) && history.replaceState) { var u = location.search.replace(/([?&]lang=)[^&#]*/, "$1" + encodeURIComponent(langMeta(code).param || code)); history.replaceState(null, "", u + location.hash); } } catch (e) {}
     renderAll();
     if (state.counted) $$(".count").forEach(function (el) { el.textContent = el.getAttribute("data-to"); });
     else runCountersIfVisible();
@@ -440,7 +463,7 @@
   function refreshModal(resetText) {
     var ch = state.modal.channel, k = C.contact[ch];
     $("#modalCtx").textContent = state.modal.ctx ? plain(state.modal.ctx) : plain(C.ui.generalSubject);
-    $("#modalQr").src = k.qr; $("#modalQr").alt = k.label + " QR";
+    $("#modalQr").src = k.qr; $("#modalQr").alt = plain(C.ui.qrAlt).replace("{ch}", k.label);
     var url = safeUrl(k.url), open = $("#modalOpen");
     $("#modalLinkText").textContent = url ? url : plain(C.tokens.TBD);
     $("#modalOpenLabel").textContent = plain(ch === "line" ? C.ui.openLine : C.ui.openMessenger);
@@ -463,7 +486,7 @@
   }
   function closeModal() {
     var m = $("#modal"); m.classList.remove("open"); m.setAttribute("aria-hidden", "true");
-    state.modal.open = false; doc.body.classList.remove("lock");
+    state.modal.open = false; doc.body.classList.toggle("lock", Q.open || $("#drawer").classList.contains("open"));
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
   }
   var toastTimer = null;
@@ -477,13 +500,193 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, fallback); else fallback();
   }
 
+  /* ---------- v1 線上詢價彈窗（純前端：只在瀏覽器內組字，不發任何網路請求、不儲存資料） ----------
+     · 表單 → 「標準詢價摘要」：開頭兩行跟網頁語言走，最後一段是派車網站 parseStandardRoute 可直接解析的【景和标准线路 v1】。
+     · 標準線路欄位名一律簡體；「备注」之後的每一行都會被派車網站併入備註，所以標準線路放在全文最後。 */
+  var Q = { open: false, view: "form", last: null, opener: null, copyT: 0 };
+  var STD_E = "（未填）";
+  var STD_LANG = { zh: "繁体中文", cn: "简体中文", ja: "日语", en: "英语" };
+  function qEl(id) { return doc.getElementById(id); }
+  function oneLine(v, max) { return String(v == null ? "" : v).replace(/[\r\n\t]+/g, " ").replace(/\s+/g, " ").trim().slice(0, max || 120); }
+  function todayStr() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function qVehicles() { return C.fleet.vehicles.map(function (v) { return { id: v.id, name: v.name, std: v.std || "", reserved: !!v.reserved }; }); }
+  function qVehicle(id) { return qVehicles().filter(function (v) { return v.id === id; })[0] || null; }
+  function qCtype(id) { return C.quote.contactTypes.filter(function (c) { return c.id === id; })[0] || null; }
+  /* 途經：可用 → -> 、 , ， ; ； 或換行分隔，回傳去空白後的陣列 */
+  /* V2：不再把單個途經點截到 60 字、也不再只保留前 20 個（原本會靜默丟內容）；輸入框本身 maxlength=240 已限制總長 */
+  function splitVia(v) { return String(v || "").split(/\s*(?:→|->|⇒|➡|、|,|，|;|；|\n)\s*/).map(function (x) { return oneLine(x, 240); }).filter(Boolean); }
+  /* V2：人數只接受純數字（全形數字先轉半形）；原本 "1e1" 會通過檢查（Number=10）卻被 parseInt 寫成 1 人 */
+  function qPaxNorm(p) { return String(p == null ? "" : p).normalize("NFKC").trim(); }
+  function qPaxOk(p) { var t = qPaxNorm(p); return /^\d+$/.test(t) && +t >= 1 && +t <= 60; }
+  function qValues() {
+    var g = function (id) { var el = qEl(id); return el ? el.value : ""; };
+    var pax = qPaxNorm(g("qPax"));
+    return { date: g("qDate"), days: g("qDays"), start: g("qStart"), end: g("qEnd"), pax: pax === "" ? "" : pax, vehicle: g("qVehicle"),
+      origin: oneLine(g("qOrigin"), 80), via: splitVia(g("qVia")), dest: oneLine(g("qDest"), 80), ctype: g("qCtype"), cid: oneLine(g("qCid"), 80),
+      note: String(g("qNote") || "").replace(/\r/g, "").split("\n").map(function (x) { return x.trim(); }).filter(Boolean).join("\n").slice(0, 500) };
+  }
+  function qDays(v) { var Qd = C.quote; if (!v) return ""; if (v === "8+") return plain(Qd.dayMore); return v === "1" ? plain(Qd.dayFmt1) : plain(Qd.dayFmt).replace("{n}", v); }
+  /* 【景和标准线路 v1】：欄位與順序和派車網站 formatStandardRoute 一致；缺項寫「（未填）」 */
+  function stdRoute(v) {
+    var veh = qVehicle(v.vehicle), ct = qCtype(v.ctype), notes = [];
+    if (ct || v.cid) notes.push("联络方式：" + ((ct ? ct.std : "") + (v.cid ? " " + v.cid : "")).trim());
+    if (v.days) notes.push("天数：" + (v.days === "8+" ? "8 天以上" : v.days + " 天"));
+    if (v.vehicle === "advisor") notes.push("车型偏好：请专员推荐");
+    else if (veh && veh.reserved) notes.push("车型偏好：" + veh.std + "（官网标示筹备中，请确认能否安排）");
+    if (v.note) v.note.split("\n").forEach(function (l, i) { notes.push(i === 0 ? "客人备注：" + l : "· " + l); });   /* 續行加「· 」前綴，避免客人寫的「人数：5」被誤當成欄位 */
+    notes.push("来源：官网在线询价（页面语言：" + STD_LANG[state.lang] + "）");
+    var paxN = qPaxOk(v.pax) ? +qPaxNorm(v.pax) : 0;
+    return ["【景和标准线路 v1】",
+      "起点：" + (v.origin || STD_E),
+      "途经：" + (v.via.length ? v.via.join(" → ") : "（无）"),
+      "终点：" + (v.dest || STD_E),
+      "日期：" + (/^\d{4}-\d{2}-\d{2}$/.test(v.date) ? v.date : STD_E),
+      "开始：" + (/^\d{2}:\d{2}$/.test(v.start) ? v.start : STD_E),
+      "结束：" + (/^\d{2}:\d{2}$/.test(v.end) ? v.end : STD_E),
+      "人数：" + (paxN > 0 ? paxN + " 人" : STD_E),
+      "车型：" + (veh && veh.std ? veh.std : STD_E),
+      "里程：" + STD_E,
+      "预计时间：" + STD_E,
+      "高速：（无）",
+      "高速合计：（未知）",
+      "备注：" + notes.join("\n")].join("\n");
+  }
+  function quoteText(v) { return [plain(C.quote.textHead), plain(C.quote.textGreet), "", stdRoute(v)].join("\n"); }
+  function qFmtDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); if (!m) return "";
+    var d = new Date(+m[1], +m[2] - 1, +m[3]), W = C.quote.weekdays[state.lang] || C.quote.weekdays.zh;
+    return plain(C.quote.dateFmt).replace("{y}", m[1]).replace("{m}", String(+m[2])).replace("{d}", String(+m[3])).replace("{w}", W[d.getDay()]).replace("{mon}", C.builder.preview.monthsEn[+m[2] - 1]);
+  }
+  function qSummaryRows(v) {
+    var Qd = C.quote, none = plain(Qd.none), veh = qVehicle(v.vehicle), ct = qCtype(v.ctype);
+    var time = v.start || v.end ? (v.start || "—") + " – " + (v.end || "—") : "";
+    var vname = v.vehicle === "advisor" ? plain(Qd.vehicleAdvisor) : veh ? plain(veh.name) : "";
+    var route = [v.origin || none].concat(v.via, [v.dest || none]).join(" → ");
+    return [["sumDate", qFmtDate(v.date)], ["sumDays", qDays(v.days)], ["sumTime", time], ["sumPax", v.pax ? (qPaxOk(v.pax) ? +v.pax : v.pax) + " " + plain(Qd.paxUnit) : ""],
+      ["sumVehicle", vname], ["sumRoute", route], ["sumContact", ct ? plain(ct.label) + "　" + v.cid : ""], ["sumNote", v.note]].map(function (r) { return { k: plain(Qd[r[0]]), v: r[1] || none, empty: !r[1], key: r[0] }; });
+  }
+  function validEmail(s) { return /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[A-Za-z]{2,}$/.test(String(s || "")); }
+  function mailHref(v, text) {
+    var k = C.contact.email || {}, to = String(k.address || "").trim();
+    if (!validEmail(to)) { var u = String(k.url || "").replace(/^mailto:/i, "").split("?")[0]; to = validEmail(u) ? u : ""; }
+    var subj = plain(C.quote.mailSubject).replace("{date}", v.date || plain(C.quote.none)).replace("{pax}", v.pax || "?");
+    return { href: "mailto:" + to + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(text.replace(/\n/g, "\r\n")), to: to, subject: subj };
+  }
+  /* 選單與提示文字（換語言時重畫，但保留使用者已填/已選的值） */
+  function renderQuote() {
+    var Qd = C.quote; if (!qEl("qForm")) return;
+    function opts(sel, list, keepEmpty) {
+      var el = qEl(sel), val = el.value, h = keepEmpty ? '<option value="">' + esc(keepEmpty) + "</option>" : "";
+      list.forEach(function (o) { h += '<option value="' + esc(o[0]) + '">' + esc(o[1]) + "</option>"; });
+      el.innerHTML = h; if (val && list.some(function (o) { return o[0] === val; })) el.value = val; else if (!keepEmpty && list.length) el.value = list[0][0];
+    }
+    var days = []; for (var i = 1; i <= 7; i++) days.push([String(i), qDays(String(i))]); days.push(["8+", plain(Qd.dayMore)]);
+    opts("qDays", days, plain(Qd.daysNone));
+    var vs = qVehicles().map(function (v) { return [v.id, plain(v.name) + (v.reserved ? "（" + plain(Qd.vehicleReserved) + "）" : "")]; });
+    if (state.lang === "en") vs = qVehicles().map(function (v) { return [v.id, plain(v.name) + (v.reserved ? " (" + plain(Qd.vehicleReserved) + ")" : "")]; });
+    opts("qVehicle", vs.concat([["advisor", plain(Qd.vehicleAdvisor)]]), "");
+    if (!qEl("qVehicle").dataset.init) { qEl("qVehicle").value = "advisor"; qEl("qVehicle").dataset.init = "1"; }
+    opts("qCtype", Qd.contactTypes.map(function (c) { return [c.id, plain(c.label)]; }), "");
+    qContactPh();
+    qEl("qDate").min = todayStr();
+    $$(".q-field.bad", qEl("qForm")).forEach(function (f) { qSetErr(f.getAttribute("data-f"), qErrKey[f.getAttribute("data-f")]); });
+    if (qEl("qAlert") && !qEl("qAlert").hidden) qEl("qAlert").textContent = plain(Qd.errSummary).replace("{n}", String($$(".q-field.bad", qEl("qForm")).length));
+    if (qEl("qStatus")) { qEl("qStatus").textContent = ""; qEl("qStatus").className = "q-status"; }   /* V2：換語言時清掉上一次的複製提示，避免殘留舊語言 */
+    if (qEl("qCopy")) qEl("qCopy").classList.remove("done");
+    if (Q.view === "sum") qShowSummary(false);
+  }
+  function qContactPh() { var ct = qEl("qCtype").value || "line", ph = C.quote.contactPh[ct]; qEl("qCid").setAttribute("placeholder", plain(ph)); qEl("qCid").setAttribute("type", ct === "email" ? "email" : ct === "phone" || ct === "whatsapp" ? "tel" : "text"); }
+  var qErrKey = {};
+  function qSetErr(f, key) {
+    var field = $('.q-field[data-f="' + f + '"]', qEl("qForm")); if (!field) return;
+    var input = $(".q-in", field), err = $(".q-err", field);
+    if (key) { qErrKey[f] = key; field.classList.add("bad"); input.setAttribute("aria-invalid", "true"); if (err) err.textContent = plain(C.quote[key]); }
+    else { delete qErrKey[f]; field.classList.remove("bad"); input.removeAttribute("aria-invalid"); if (err) err.textContent = ""; }
+  }
+  function qValidate() {
+    var v = qValues(), bad = [];
+    function chk(f, key) { qSetErr(f, key); if (key) bad.push(f); }
+    chk("date", !v.date ? "errRequired" : v.date < todayStr() ? "errDatePast" : null);
+    chk("pax", v.pax === "" ? "errRequired" : !qPaxOk(v.pax) ? "errPax" : null);
+    chk("origin", v.origin ? null : "errRequired");
+    chk("dest", v.dest ? null : "errRequired");
+    chk("ctype", v.ctype ? null : "errRequired");
+    chk("cid", !v.cid ? "errRequired" : v.ctype === "email" && !validEmail(v.cid) ? "errEmail" : null);
+    var al = qEl("qAlert");
+    if (bad.length) { al.textContent = plain(C.quote.errSummary).replace("{n}", String(bad.length)); al.hidden = false; al.classList.remove("shake"); void al.offsetWidth; al.classList.add("shake"); }
+    else { al.hidden = true; al.textContent = ""; }
+    return bad;
+  }
+  function qShowSummary(focus) {
+    var v = qValues(), text = quoteText(v), rows = qSummaryRows(v), h = "";
+    rows.forEach(function (r) { h += '<div class="q-row' + (r.key === "sumRoute" || r.key === "sumNote" ? " wide" : "") + (r.empty ? " empty" : "") + '"><dt>' + esc(r.k) + "</dt><dd>" + esc(r.v).replace(/\n/g, "<br>") + "</dd></div>"; });
+    qEl("qSumList").innerHTML = h;
+    qEl("qText").textContent = text; qEl("qText").setAttribute("lang", langMeta(state.lang).htmlLang);
+    var m = mailHref(v, text); qEl("qMail").setAttribute("href", m.href); qEl("qMailNote").hidden = !!m.to;
+    Q.last = text;
+    qEl("qFormView").hidden = true; qEl("qSumView").hidden = false; Q.view = "sum";
+    if (focus) { qEl("qSumView").scrollTop = 0; $(".qmodal-card").scrollTop = 0; try { qEl("qSumTitle").focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function qShowForm(focusId) {
+    qEl("qSumView").hidden = true; qEl("qFormView").hidden = false; Q.view = "form"; qEl("qStatus").textContent = "";
+    var c = $(".qmodal-card"); if (c) c.scrollTop = 0;
+    if (focusId) setTimeout(function () { var el = qEl(focusId); if (el) try { el.focus({ preventScroll: false }); } catch (e) {} }, 30);
+  }
+  function openQuote(src) {
+    var m = qEl("quoteModal"); if (!m) return;
+    if (state.modal.open) closeModal();
+    if (!Q.open) Q.opener = doc.activeElement;
+    Q.open = true; m.classList.add("open"); m.setAttribute("aria-hidden", "false"); doc.body.classList.add("lock");
+    m.setAttribute("data-src", src || "");
+    if (Q.view === "sum") qShowSummary(false);
+    setTimeout(function () { try { (Q.view === "sum" ? qEl("qSumTitle") : qEl("qDate")).focus({ preventScroll: true }); } catch (e) {} }, 60);
+  }
+  function closeQuote() {
+    var m = qEl("quoteModal"); if (!m || !Q.open) return;
+    Q.open = false; m.classList.remove("open"); m.setAttribute("aria-hidden", "true");
+    doc.body.classList.toggle("lock", state.modal.open || $("#drawer").classList.contains("open"));
+    var o = Q.opener; Q.opener = null;
+    if (o && o.focus && doc.contains(o) && o.getClientRects().length && getComputedStyle(o).visibility !== "hidden") { try { o.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function qCopy() {
+    var text = Q.last || quoteText(qValues()), btn = qEl("qCopy"), st = qEl("qStatus");
+    function ok() {
+      st.textContent = plain(C.quote.copied); st.className = "q-status ok"; btn.classList.add("done");
+      clearTimeout(Q.copyT); Q.copyT = setTimeout(function () { btn.classList.remove("done"); }, 2400);
+    }
+    function fail() {   /* 降級：自動選取全文，請使用者手動複製 */
+      st.textContent = plain(C.quote.copyFail); st.className = "q-status warn";
+      try { var r = doc.createRange(); r.selectNodeContents(qEl("qText")); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); qEl("qText").focus({ preventScroll: true }); } catch (e) {}
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      var pr; try { pr = navigator.clipboard.writeText(text); } catch (e) { if (legacyCopy(text)) ok(); else fail(); return; }
+      pr.then(ok, function () { if (legacyCopy(text)) ok(); else fail(); });
+    } else if (legacyCopy(text)) ok(); else fail();
+  }
+  doc.addEventListener("submit", function (e) {
+    if (!e.target || e.target.id !== "qForm") return;
+    e.preventDefault();
+    var bad = qValidate();
+    if (bad.length) { var map = { date: "qDate", pax: "qPax", origin: "qOrigin", dest: "qDest", ctype: "qCtype", cid: "qCid" }, f = qEl(map[bad[0]]); if (f) try { f.focus(); } catch (x) {} return; }
+    qShowSummary(true);
+  });
+  function qLive(e) {
+    var t = e.target; if (!t || !t.closest || !t.closest("#qForm")) return;
+    if (t.id === "qCtype") qContactPh();
+    var f = t.closest(".q-field"); if (f && f.classList.contains("bad")) {
+      var name = f.getAttribute("data-f"), v = qValues(), okNow = { date: v.date && v.date >= todayStr(), pax: qPaxOk(v.pax), origin: !!v.origin, dest: !!v.dest, ctype: !!v.ctype, cid: !!v.cid && (v.ctype !== "email" || validEmail(v.cid)) }[name];
+      if (okNow) { qSetErr(name, null); var left = $$(".q-field.bad", qEl("qForm")).length, al = qEl("qAlert"); if (!left) { al.hidden = true; al.textContent = ""; } else al.textContent = plain(C.quote.errSummary).replace("{n}", String(left)); }
+    }
+  }
+  doc.addEventListener("input", qLive); doc.addEventListener("change", qLive);
+
   /* ---------- 抽屜 ---------- */
   function setDrawer(open) {
     var d = $("#drawer"); d.classList.toggle("open", open); d.setAttribute("aria-hidden", String(!open));
     $("#burger").setAttribute("aria-expanded", String(open)); $("#burger").classList.toggle("on", open);
     var mk = $("#drawerMask"); mk.hidden = false; mk.classList.toggle("show", open);
     if (!open) setTimeout(function () { if (!d.classList.contains("open")) mk.hidden = true; }, 350);
-    doc.body.classList.toggle("lock", open || state.modal.open);
+    doc.body.classList.toggle("lock", open || state.modal.open || Q.open);
   }
 
   /* ---------- 事件（全部用事件代理） ---------- */
@@ -491,9 +694,16 @@
     /* v5 复核：遮罩是 div，原来会被下一行提前 return，导致点遮罩关不掉 */
     if (e.target && e.target.id === "drawerMask") { setDrawer(false); return; }
     if (e.target && e.target.classList && e.target.classList.contains("modal-mask")) { closeModal(); return; }
+    if (e.target && e.target.classList && e.target.classList.contains("qmodal-mask")) { closeQuote(); return; }
     var el = e.target.closest ? e.target.closest("button, a") : null; if (!el) return;
     var d = el.dataset;
     if (d.lang) { setLang(d.lang); return; }
+    /* v1 線上詢價 */
+    if (d.openQuote !== undefined) { if ($("#drawer").classList.contains("open")) setDrawer(false); openQuote(d.openQuote); return; }
+    if (d.closeQuote !== undefined) { closeQuote(); return; }
+    if (el.id === "qCopy") { qCopy(); return; }
+    if (el.id === "qEdit") { qShowForm("qDate"); return; }
+    if (el.id === "qMail") { if (!/^mailto:/.test(el.getAttribute("href") || "")) { e.preventDefault(); return; } qEl("qStatus").textContent = ""; return; }   /* mailto: 由瀏覽器交給郵件程式；網頁本身不送出任何資料 */
     if (d.bDays !== undefined) { bs.days = bs.days === d.bDays ? "" : d.bDays; updateBuilder(); return; }
     if (d.bCar !== undefined) { bs.car = d.bCar; updateBuilder(); return; }
     if (d.bRoute !== undefined) { bToggle(bs.routes, d.bRoute); updateBuilder(); return; }
@@ -540,7 +750,15 @@
     }
   });
   doc.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") { if (state.modal.open) closeModal(); else if ($("#drawer").classList.contains("open")) setDrawer(false); }
+    if (e.key === "Escape") { if (Q.open) closeQuote(); else if (state.modal.open) closeModal(); else if ($("#drawer").classList.contains("open")) setDrawer(false); }
+    if (e.key === "Tab" && Q.open) {   /* v1：詢價彈窗內循環 Tab，不跑到背後頁面 */
+      var qf = $$("#quoteModal button, #quoteModal a[href], #quoteModal input, #quoteModal select, #quoteModal textarea, #quoteModal pre[tabindex], #quoteModal h3[tabindex]").filter(function (x) { return x.offsetParent !== null && !x.disabled; });
+      if (qf.length) { var q1 = qf[0], q2 = qf[qf.length - 1];
+        if (e.shiftKey && (doc.activeElement === q1 || doc.activeElement === $(".qmodal-card"))) { e.preventDefault(); q2.focus(); }
+        else if (!e.shiftKey && doc.activeElement === q2) { e.preventDefault(); q1.focus(); }
+        else if (!qEl("quoteModal").contains(doc.activeElement)) { e.preventDefault(); q1.focus(); } }
+      return;
+    }
     if (e.key === "Tab" && state.modal.open) {
       var f = $$("#modal button, #modal a[href], #modal textarea, #modal pre[tabindex]").filter(function (x) { return x.offsetParent !== null; });
       if (!f.length) return; var first = f[0], last = f[f.length - 1];
@@ -821,10 +1039,12 @@
   }
 
   /* ---------- 啟動 ---------- */
-  var qs = (location.search.match(/[?&]lang=(zh|ja|en)/) || [])[1], saved = null;
-  try { saved = localStorage.getItem("jh_lang"); } catch (e) {}
-  if (saved !== "zh" && saved !== "ja" && saved !== "en") saved = null;   /* v5 复核：存档语言只接受 zh/ja/en */
+  /* v1 四語：?lang=zh-TW|zh-CN|ja|en（相容舊的 zh／cn）＞ localStorage 存檔（舊存檔 "zh"＝繁體）＞ 預設繁體 */
+  var qm = location.search.match(/[?&]lang=([^&#]*)/), qs = null, saved = null;
+  if (qm) { try { qs = langFrom(decodeURIComponent(qm[1])); } catch (e) { qs = null; } }
+  try { saved = langFrom(localStorage.getItem("jh_lang")); } catch (e) {}
   state.lang = qs || saved || C.defaultLang;
+  if (qs) { try { localStorage.setItem("jh_lang", qs); } catch (e) {} }
   initWashi();
   renderAll();
   state.ready = true;
@@ -837,5 +1057,5 @@
   var indT = 0; window.addEventListener("resize", function () { clearTimeout(indT); indT = setTimeout(function () { placeInd(false); }, 120); });
   // 首屏元素載入後立即顯現
   requestAnimationFrame(function () { $$(".hero .reveal").forEach(function (el) { el.classList.add("in"); }); });
-  window.__site = { setLang: setLang, state: state, builder: function () { return bs; } };
+  window.__site = { setLang: setLang, state: state, builder: function () { return bs; }, langFrom: langFrom, quote: function () { return { values: qValues(), text: quoteText(qValues()), std: stdRoute(qValues()), mail: $("#qMail").getAttribute("href") }; }, openQuote: openQuote };
 })();

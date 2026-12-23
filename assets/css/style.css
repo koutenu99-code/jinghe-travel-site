@@ -1068,3 +1068,165 @@ body.hero-cta-zone .float-btn{opacity:0;visibility:hidden;pointer-events:none;tr
 @media (prefers-reduced-motion:reduce){
   .f-ind,.vmain img.vimg-ghost,.rimg::before,.vmain::before,.b-pre .b-seal{transition:none!important}
 }
+
+/* ==========================================================================
+   v1（2026-12-23）四語切換 × 線上詢價 × 圖庫實拍精修
+   香檳金主按鈕 · 四語切換器（電腦精簡字／手機完整名稱）· 和紙信箋式詢價彈窗 · 簡體字型
+   ========================================================================== */
+html[lang="zh-CN"]{--sans:"SF Pro Display","Helvetica Neue","PingFang SC","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei","Hiragino Sans GB",system-ui,Arial,sans-serif;--serif:"Cormorant Garamond","Noto Serif CJK SC","Noto Serif SC","Songti SC",Georgia,serif}
+html[lang="zh-CN"] .sec-head h2,html[lang="zh-CN"] .rcap h3,html[lang="zh-CN"] .cc h4,html[lang="zh-CN"] .bento-safety .intro h3,html[lang="zh-CN"] .cta h2{word-break:keep-all;overflow-wrap:anywhere}
+
+/* ---- 香檳金主按鈕（線上詢價） ---- */
+.btn-gold{color:#1B150B;background:linear-gradient(135deg,#F3E4C2 0%,#DCC291 46%,#B99560 100%);box-shadow:inset 0 1px 0 rgba(255,250,236,.75),0 12px 30px -14px rgba(201,166,104,.55)}
+.btn-gold::after{background:linear-gradient(90deg,transparent,rgba(255,252,240,.7),transparent)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,250,236,.85),0 18px 40px -16px rgba(201,166,104,.7)}
+.btn-gold .arrow{font-style:normal}
+.btn-gold:focus-visible{outline-color:#F3E4C2}
+
+/* ---- 導航：四語切換器＋線上詢價 ---- */
+.bar-right{gap:8px}
+.lang-bar button{min-width:32px;padding:0 8px;letter-spacing:.02em}
+.nav-quote{padding:0 16px;gap:6px}
+.nav-quote .q-short{display:none}
+.site-header.on-light .nav-quote{box-shadow:inset 0 1px 0 rgba(255,250,236,.75),0 8px 20px -12px rgba(140,111,71,.6)}
+@media (max-width:1320px) and (min-width:861px){ .nav-cta{display:none} }
+@media (max-width:1180px) and (min-width:1041px){ .nav-desktop a{padding:8px 8px;font-size:12.5px} .brand-text i{letter-spacing:.24em} }
+@media (max-width:860px){
+  .bar-right{gap:4px}
+  .nav-quote{display:inline-flex;min-height:40px;padding:0 14px;font-size:13px}
+  .nav-quote .q-long{display:none}
+  .nav-quote .q-short{display:inline}
+}
+@media (max-width:360px){ .nav-quote{padding:0 10px;font-size:12px} .brand-text i{display:none} }
+
+/* 手機抽屜：完整語言名稱 2×2 */
+.lang.lang-drawer{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;padding:6px;border-radius:18px;align-self:stretch}
+.lang-drawer button{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:48px;padding:0 14px;border-radius:12px;font-size:14px;color:var(--text2);text-align:left}
+.lang-drawer button b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:12px;font-weight:600;background:rgba(255,255,255,.06);color:var(--text2)}
+.lang-drawer button span{white-space:nowrap}
+.lang-drawer button[aria-pressed="true"]{background:rgba(217,196,160,.14);color:var(--white);box-shadow:inset 0 0 0 1px rgba(217,196,160,.45)}
+.lang-drawer button[aria-pressed="true"] b{background:linear-gradient(135deg,#F3E4C2,#C9A66E);color:#1B150B}
+.drawer-cta{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+.drawer .drawer-cta .btn-block{margin-top:0}
+
+/* ---- 首屏三顆按鈕 ---- */
+.hero-cta .hero-quote{padding:0 30px}
+@media (max-width:860px){
+  .hero-cta{flex-wrap:wrap;gap:10px}
+  .hero-cta .btn{flex:1 1 0;min-width:0}
+  .hero-cta .hero-quote{flex:1 1 100%;order:-1}
+  .hero-media img,.hero-media video{object-position:62% 58%}
+}
+/* 首屏圖：換成夜間街景後，電腦版取景中心稍偏右，讓車身落在文字右側 */
+@media (min-width:861px){ .hero-media img,.hero-media video{object-position:18% 52%} }
+
+/* ---- 轉化區與頁尾 ---- */
+.cta-actions .btn-gold{padding:0 32px}
+.foot-quote{margin-top:22px}
+
+/* ---- 圖庫照片微角標：更低調 ---- */
+.ph-tag{letter-spacing:.08em}
+
+/* ==========================================================================
+   線上詢價彈窗：和紙信箋（暖象牙紙 × 青銅細線 × 墨色字）
+   ========================================================================== */
+.qmodal{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.qmodal.open{opacity:1;visibility:visible;transition:opacity .35s,visibility 0s}
+.qmodal-mask{position:absolute;inset:0;background:rgba(5,6,8,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.qmodal-card{--white:#16181D;--text2:#3A3C43;--text3:#5A5C63;--accent:#6A5230;position:relative;width:min(780px,100%);max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow:auto;overscroll-behavior:contain;padding:clamp(26px,4vw,48px) clamp(22px,4vw,52px) clamp(24px,3.4vw,40px);border-radius:26px;color:#16181D;
+  background:var(--washi,none) 0 0/240px 240px,radial-gradient(120% 50% at 50% -10%,#FFFDF8,rgba(255,253,248,0) 70%),linear-gradient(180deg,#F8F4EC,#F2EDE2);
+  box-shadow:inset 0 0 0 1px rgba(140,111,71,.28),inset 0 0 0 7px rgba(248,244,236,.9),inset 0 0 0 8px rgba(140,111,71,.16),0 40px 100px -30px rgba(0,0,0,.9);transform:translateY(22px) scale(.985);transition:transform .55s var(--lux,ease);outline:none}
+.qmodal.open .qmodal-card{transform:none}
+.qmodal-card ::selection{background:rgba(140,111,71,.22);color:#16181D}
+.qmodal-card :focus-visible{outline:2px solid #6A5230;outline-offset:2px}
+.q-close{color:#16181D;background:rgba(22,24,29,.06);z-index:3}
+.q-close:hover{background:rgba(22,24,29,.1)}
+.q-head{padding-bottom:18px;margin-bottom:22px;border-bottom:3px double rgba(140,111,71,.5);padding-right:44px}
+.q-head .eyebrow{color:#6A5230}
+.q-head .eyebrow::before{background:#8C6F47}
+.q-head h3{font-family:var(--serif);font-weight:500;font-size:clamp(28px,3vw,38px);letter-spacing:.01em;margin:10px 0 8px;color:#16181D;outline:none}
+.q-intro{font-size:14.5px;line-height:1.8;color:#3A3C43;max-width:40em}
+.q-alert{display:flex;align-items:center;gap:10px;margin:-6px 0 18px;padding:12px 16px;border-radius:12px;font-size:14px;font-weight:500;line-height:1.6;color:#8E1F17;background:#FBE9E5;box-shadow:inset 0 0 0 1px rgba(178,48,36,.35)}
+.q-alert::before{content:"!";flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#B23024;color:#fff;font-size:13px;font-weight:700}
+.q-alert.shake{animation:qshake .45s var(--lux,ease)}
+@keyframes qshake{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.q-form{display:flex;flex-direction:column;gap:22px}
+.q-sec{border:0;margin:0;padding:0;min-width:0}
+.q-sec legend{display:flex;align-items:baseline;gap:10px;padding:0;margin-bottom:12px;font-size:13px;font-weight:600;letter-spacing:.18em;color:#6A5230}
+.q-no{font-family:var(--serif-num);font-size:16px;font-weight:500;letter-spacing:.08em;color:#8C6F47}
+.q-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.q-route{display:grid;grid-template-columns:1fr;gap:14px;position:relative}
+.q-span{grid-column:1/-1}
+.q-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.q-field label{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:#26282E}
+.q-req,.q-opt{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.06em;padding:1px 8px;border-radius:99px;line-height:1.6}
+.q-req{color:#FFF;background:#8C6F47}
+.q-opt{color:#5A5C63;box-shadow:inset 0 0 0 1px rgba(22,24,29,.18)}
+.q-in{width:100%;min-width:0;min-height:48px;padding:11px 14px;border-radius:12px;border:0;font:inherit;font-size:15.5px;line-height:1.5;color:#16181D;background:#FFFEFB;box-shadow:inset 0 0 0 1px rgba(140,111,71,.32),0 1px 0 rgba(255,255,255,.8);transition:box-shadow .25s,background .25s;-webkit-appearance:none;appearance:none}
+.q-in::placeholder{color:#8A8C92}
+.q-in:hover{box-shadow:inset 0 0 0 1px rgba(140,111,71,.55)}
+.q-in:focus{outline:none;box-shadow:inset 0 0 0 2px #8C6F47,0 0 0 4px rgba(140,111,71,.14)}
+select.q-in{padding-right:40px;background-image:linear-gradient(45deg,transparent 50%,#6A5230 50%),linear-gradient(135deg,#6A5230 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 15px) 21px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;cursor:pointer}
+input[type="date"].q-in,input[type="time"].q-in{cursor:pointer}
+textarea.q-in{min-height:96px;resize:vertical;line-height:1.7}
+.q-unit{position:relative}
+.q-unit .q-in{padding-right:64px}
+.q-unit-k{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:13.5px;color:#5A5C63;pointer-events:none}
+.q-hint{margin:-6px 0 0;font-size:12.5px;color:#5A5C63}
+.q-err{min-height:0;font-size:12.5px;font-weight:600;color:#A2261B;line-height:1.5}
+.q-err:empty{display:none}
+.q-field.bad .q-in{background:#FFF7F5;box-shadow:inset 0 0 0 2px #B23024}
+.q-field.bad label{color:#8E1F17}
+.q-privacy{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;font-size:12.5px;line-height:1.7;color:#45474E;background:rgba(140,111,71,.07);box-shadow:inset 0 0 0 1px rgba(140,111,71,.2)}
+.q-privacy svg{flex:none;margin-top:3px;color:#6A5230}
+.q-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.q-actions .btn{min-height:52px}
+.q-submit{padding:0 34px}
+/* 摘要畫面 */
+.q-sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;margin-bottom:20px}
+.q-row{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid rgba(140,111,71,.22);font-size:14.5px;line-height:1.65}
+html[lang="en"] .q-row{grid-template-columns:6.4em minmax(0,1fr)}
+.q-row.wide{grid-column:1/-1}
+.q-row dt{color:#5A5C63;font-size:13px;padding-top:1px}
+.q-row dd{color:#16181D;font-weight:500;overflow-wrap:anywhere}
+.q-row.empty dd{color:#7A7C82;font-weight:400}
+.q-label{font-size:12.5px;font-weight:600;letter-spacing:.14em;color:#6A5230;margin-bottom:8px}
+.q-text{margin:0;max-height:300px;overflow:auto;padding:16px 18px;border-radius:14px;white-space:pre-wrap;word-break:break-word;font-family:var(--sans);font-size:13.5px;line-height:1.85;color:#1E2026;background:#FFFEFB;box-shadow:inset 0 0 0 1px rgba(140,111,71,.3)}
+.q-std{margin:10px 0 18px;font-size:12.5px;line-height:1.7;color:#55575E}
+.qmodal-card .btn-glass{background:transparent;color:#16181D;border:1px solid rgba(22,24,29,.3);backdrop-filter:none;-webkit-backdrop-filter:none}
+.qmodal-card .btn-glass:hover{background:rgba(22,24,29,.05);border-color:rgba(22,24,29,.55)}
+.qmodal-card .btn-glass::after{background:linear-gradient(90deg,transparent,rgba(140,111,71,.18),transparent)}
+.q-edit{color:#16181D;opacity:1;text-decoration:underline;text-decoration-color:rgba(140,111,71,.6);text-underline-offset:4px;min-height:44px}
+#qCopy.done{background:linear-gradient(180deg,#8C6F47,#6A5230);color:#FFF}
+.q-status{min-height:0;margin-top:12px;font-size:13.5px;font-weight:600;line-height:1.6}
+.q-status:empty{display:none}
+.q-status.ok{color:#2F6B3A}
+.q-status.warn{color:#8E1F17}
+.q-mailnote{margin-top:8px;font-size:12.5px;color:#5A5C63}
+@media (max-width:860px){
+  .qmodal{padding:8px;align-items:end}
+  .qmodal-card{width:100%;max-height:calc(100dvh - 16px);border-radius:22px;padding:24px 18px 22px}
+  .q-head{padding-right:40px;margin-bottom:18px}
+  .q-head h3{font-size:26px}
+  .q-grid,.q-sum{grid-template-columns:1fr}
+  .q-grid .q-field[data-f="start"],.q-grid .q-field[data-f="end"]{grid-column:auto}
+  .q-grid-time{grid-template-columns:1fr 1fr}
+  .q-actions .btn{flex:1 1 100%}
+  .q-actions-sum .q-edit{flex:1 1 100%;justify-content:center}
+  .q-row{grid-template-columns:5em minmax(0,1fr)}
+  .q-text{font-size:13px;max-height:240px}
+}
+@media (max-width:860px) and (min-width:380px){ .q-grid{grid-template-columns:1fr 1fr} .q-grid .q-field[data-f="date"],.q-grid .q-field[data-f="days"],.q-grid .q-field[data-f="vehicle"],.q-grid .q-field[data-f="ctype"],.q-grid .q-field[data-f="cid"]{grid-column:1/-1} .q-grid .q-field[data-f="pax"]{grid-column:1/-1} }
+@media (prefers-reduced-motion:reduce){ .qmodal-card,.q-alert.shake{transition:none!important;animation:none!important} }
+/* v1 修正：抽屜加入四語 2×2 後，豎排裝飾字會壓到語言鈕與按鈕 → 隱藏（純裝飾，aria-hidden） */
+.drawer .drawer-vertical{display:none}
+/* 語言名稱用各自語言的字型渲染（「简」不被繁中字型畫成別的字形） */
+[lang="zh-CN"]:not(html){font-family:"PingFang SC","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+[lang="zh-Hant"]:not(html){font-family:"PingFang TC","Noto Sans CJK TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+[lang="ja"]:not(html):not(.q-text):not(.b-text){font-family:"Hiragino Sans","Noto Sans CJK JP","Noto Sans JP","Yu Gothic",sans-serif}
+/* v1 修正：導航選單一律單行；日文版導航按鈕用短字「お見積り」（完整「お問い合わせ・見積」用在首屏／轉化區／頁尾／手機選單） */
+.nav-desktop a{white-space:nowrap}
+html[lang="ja"] .nav-quote .q-long{display:none}
+html[lang="ja"] .nav-quote .q-short{display:inline}
+@media (max-width:1500px) and (min-width:861px){ html[lang="ja"] .nav-cta,html[lang="en"] .nav-cta{display:none} }
+@media (max-width:1240px) and (min-width:1041px){ html[lang="ja"] .nav-desktop a,html[lang="en"] .nav-desktop a{padding:8px 7px;font-size:12.5px} }
